@@ -1,0 +1,21 @@
+# Document Numbers for Filament
+
+> A Filament 4 and 5 page for the counters of `webmonks/laravel-document-numbers`. Composer package `webmonks/filament-document-numbers`, MIT, by WebMonks Technologies (https://webmonks.in). Namespace `Webmonks\FilamentDocumentNumbers`. PHP 8.2 or newer.
+
+## Install
+
+1. `composer require webmonks/filament-document-numbers`, then `php artisan migrate`
+2. In the panel provider: `->plugin(\Webmonks\FilamentDocumentNumbers\DocumentNumbersPlugin::make())`
+3. In a service provider: `Gate::define('manageDocumentNumbers', fn ($user) => $user->is_admin);`. Without this gate nobody can open the page.
+
+## API
+
+- `DocumentNumbersPlugin::make()`: options `navigationGroup($group)`, `navigationSort($sort)`, `hideCredit()`
+- `Resources\SequenceResource`: one page, slug `document-numbers`. No create, edit or delete.
+- `Sequence`: read model of the table `document_sequences`, with `series()`, `pattern()` and `value`
+
+## Rules
+
+- The page lists every series of the app. It is not limited to the current tenant.
+- "Move forward" calls `DocumentNumber::continueFrom()`. A counter never moves back.
+- To create numbers, call `DocumentNumber::next($series, $pattern)` inside the transaction that saves the document

@@ -1,0 +1,45 @@
+{
+    "name": "webmonks/filament-document-numbers",
+    "description": "See and move forward the invoice and document number counters of your Laravel app in a Filament panel.",
+    "keywords": [
+        "filament",
+        "filament-plugin",
+        "laravel",
+        "invoice-number",
+        "document-number",
+        "sequence",
+        "gst",
+        "financial-year"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://webmonks.in",
+    "authors": [
+        {
+            "name": "Darshan Baraiya",
+            "homepage": "https://github.com/damku999"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^4.0|^5.0",
+        "webmonks/laravel-document-numbers": "^1.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webmonks\\FilamentDocumentNumbers\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webmonks\\FilamentDocumentNumbers\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit tests"
+    }
+}
